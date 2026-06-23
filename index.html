@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verta Hotel Makkah | Radisson Blu Inspired Luxury & Serenity</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for elegant typography contrast -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&family=Playfair+Display:ital,wght=0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        radisson: {
+                            blue: '#0F2C59',      /* Deep corporate midnight blue */
+                            accent: '#C5A059',    /* Prestige gold */
+                            dark: '#111827',      /* Charcoal black */
+                            light: '#F9FAFB',     /* Soft ivory grey */
+                            grey: '#4B5563',      /* Medium grey */
+                            cyan: '#06B6D4'       /* Clean tech cyan accent */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 4px;
+        }
+        /* Custom transitions */
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="bg-[#FBFBFD] text-radisson-dark font-sans antialiased selection:bg-radisson-accent selection:text-white">
+
+    <!-- TOP UTILITY NAVIGATION (Radisson Standard) -->
+    <div class="bg-radisson-blue text-white text-xs border-b border-white/10 px-6 py-2 hidden md:block">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <span><i class="fa-solid fa-hotel text-radisson-accent mr-2"></i><strong class="dynamic-logo-name">Verta Hotel Makkah</strong> - Al Aziziyah District</span>
+                <span><i class="fa-solid fa-kaaba text-radisson-accent mr-2"></i><span class="dynamic-distance-label">3.2 km</span> to Masjid al-Haram</span>
+                <span><i class="fa-solid fa-bus text-radisson-accent mr-2"></i>Free 24/7 Shuttle Service Included</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <!-- Currency Selector -->
+                <div class="relative group">
+                    <button class="hover:text-radisson-accent transition flex items-center space-x-1">
+                        <span id="active-currency">SAR (Saudi Riyal)</span>
+                        <i class="fa-solid fa-angle-down text-[10px]"></i>
+                    </button>
+                    <div class="absolute right-0 mt-2 window-currency-box w-40 bg-white text-gray-800 rounded shadow-xl hidden group-hover:block z-50 border border-gray-100 overflow-hidden">
+                        <button onclick="changeCurrency('SAR', 'SR')" class="w-full text-left px-4 py-2 hover:bg-gray-100 text-xs font-semibold">SAR (Saudi Riyal)</button>
+                        <button onclick="changeCurrency('USD', '$')" class="w-full text-left px-4 py-2 hover:bg-gray-100 text-xs font-semibold">USD (US Dollar)</button>
+                        <button onclick="changeCurrency('EUR', '€')" class="w-full text-left px-4 py-2 hover:bg-gray-100 text-xs font-semibold">EUR (Euro)</button>
+                    </div>
+                </div>
+                <!-- Language Selector -->
+                <div class="relative group">
+                    <button class="hover:text-radisson-accent transition flex items-center space-x-1">
+                        <i class="fa-solid fa-globe mr-1"></i>
+                        <span>English</span>
+                        <i class="fa-solid fa-angle-down text-[10px]"></i>
+                    </button>
+                    <div class="absolute right-0 mt-2 w-32 bg-white text-gray-800 rounded shadow-xl hidden group-hover:block z-50 border border-gray-100 overflow-hidden">
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100 text-xs font-semibold">English</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100 text-xs font-semibold text-right font-serif">العربية</a>
+                    </div>
+                </div>
+                <!-- Join Rewards -->
+                <button onclick="openLoyaltyModal()" class="text-radisson-accent hover:text-white font-bold transition flex items-center space-x-1">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>Join Verta Rewards & Save 10%</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STICKY HEADER MAIN NAVIGATION -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 py-4 px-6 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Brand Logo with Corporate Styling -->
+            <a href="#" class="flex items-center space-x-3">
+                <img src="image_0d430d.png" alt="Verta Logo" class="h-9 w-auto object-contain rounded" onerror="this.src='https://placehold.co/40x40/ef4444/ffffff?text=V'">
+                <div class="text-2xl font-extrabold tracking-tighter text-radisson-blue flex items-center uppercase">
+                    <span class="dynamic-logo-main">VERTA</span> <span class="font-light text-radisson-accent ml-2">HOTEL</span>
+                    <span class="text-[9px] bg-radisson-accent/15 text-radisson-accent px-2 py-0.5 rounded ml-3 uppercase font-semibold tracking-widest hidden sm:inline-block">Makkah</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="hidden lg:flex space-x-8 text-xs font-semibold tracking-widest uppercase text-gray-700">
+                <a href="#about" class="hover:text-radisson-blue py-2 border-b-2 border-transparent hover:border-radisson-accent transition-all">Hotel Overview</a>
+                <a href="#rooms" class="hover:text-radisson-blue py-2 border-b-2 border-transparent hover:border-radisson-accent transition-all">Rooms & Suites</a>
+                <a href="#room-tour" class="hover:text-radisson-blue py-2 border-b-2 border-transparent hover:border-radisson-accent transition-all text-radisson-accent">Virtual Tour</a>
+                <a href="#advantages" class="hover:text-radisson-blue py-2 border-b-2 border-transparent hover:border-radisson-accent transition-all">Direct Benefits</a>
+                <a href="#experiences" class="hover:text-radisson-blue py-2 border-b-2 border-transparent hover:border-radisson-accent transition-all">Dining & Shuttles</a>
+                <a href="#loyalty" class="hover:text-radisson-blue py-2 border-b-2 border-transparent hover:border-radisson-accent transition-all text-radisson-accent font-bold">Elite Rewards</a>
+                <a href="#location" class="hover:text-radisson-blue py-2 border-b-2 border-transparent hover:border-radisson-accent transition-all">Location</a>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center space-x-4">
+                <a href="#rooms" class="bg-radisson-blue text-white px-5 py-2.5 rounded text-xs font-bold uppercase tracking-wider hover:bg-radisson-accent transition duration-300 shadow-md">Book Now</a>
+                <!-- Mobile Navigation Menu Toggle -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-radisson-blue p-2 hover:bg-gray-100 rounded transition">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer menu -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-4 pt-4 border-t border-gray-100 flex flex-col space-y-4 text-xs font-bold uppercase tracking-wider text-gray-700">
+            <a href="#about" onclick="toggleMobileMenu()" class="hover:text-radisson-blue">Hotel Overview</a>
+            <a href="#rooms" onclick="toggleMobileMenu()" class="hover:text-radisson-blue">Rooms & Suites</a>
+            <a href="#room-tour" onclick="toggleMobileMenu()" class="hover:text-radisson-blue text-radisson-accent">Virtual Tour</a>
+            <a href="#advantages" onclick="toggleMobileMenu()" class="hover:text-radisson-blue">Direct Benefits</a>
+            <a href="#experiences" onclick="toggleMobileMenu()" class="hover:text-radisson-blue">Dining & Shuttles</a>
+            <a href="#loyalty" onclick="toggleMobileMenu()" class="hover:text-radisson-blue text-radisson-accent">Elite Rewards</a>
+            <a href="#location" onclick="toggleMobileMenu()" class="hover:text-radisson-blue">Location</a>
+            <hr>
+            <div class="flex justify-between items-center py-2 text-gray-500">
+                <span>Active Currency:</span>
+                <span id="active-currency-mobile">SAR</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CINEMATIC HERO SECTION WITH REAL MAKKAH HIGH-RESOLUTION PHOTO -->
+    <header class="relative min-h-[75vh] flex flex-col items-center justify-center text-center text-white overflow-hidden bg-radisson-blue">
+        <!-- Hero Background Image (Editable URL) -->
+        <div id="dynamic-hero-bg" class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-60 scale-105" style="background-image: url('https://images.unsplash.com/photo-1591604129939-f1edd4d9f7fa?auto=format&fit=crop&w=1920&q=80');"></div>
+        
+        <!-- Subtle shadow gradient overlay to ensure readability -->
+        <div class="absolute inset-0 bg-gradient-to-t from-radisson-blue/90 via-radisson-blue/40 to-radisson-blue/80"></div>
+        
+        <div class="relative z-10 px-6 max-w-4xl mx-auto py-20 flex flex-col justify-center items-center">
+            <!-- Spiritual & Luxury Tagline -->
+            <span class="inline-block bg-radisson-accent text-white text-[10px] uppercase font-bold tracking-widest px-4 py-1.5 rounded-full shadow-lg mb-6">
+                <i class="fa-solid fa-mosque mr-2"></i>Spiritual Elegance • Al Aziziyah, Makkah
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-serif font-bold mb-6 tracking-tight leading-none text-white drop-shadow-sm">
+                Luxury & Serenity In The Heart of Makkah
+            </h1>
+            <p class="text-sm sm:text-base md:text-lg font-light opacity-90 max-w-2xl mx-auto leading-relaxed mb-8">
+                Experience world-class hospitality tailored for pilgrims. Located only <span class="dynamic-distance-label">3.2 km</span> from Al-Masjid an-Haram, <span class="dynamic-logo-name">Verta Hotel</span> offers private transport shuttles, spacious family suites, and premium Arabic cuisine.
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="#rooms" class="bg-white text-radisson-blue px-6 py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-radisson-accent hover:text-white transition shadow-lg duration-300">
+                    Explore Suites
+                </a>
+                <a href="#room-tour" class="bg-radisson-accent text-white px-6 py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-radisson-blue transition shadow-lg duration-300">
+                    <i class="fa-solid fa-camera mr-2"></i>Virtual Room Tour
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- FLOATING ADVANCED RADISSON BOOKING ENGINE -->
+    <section class="max-w-6xl mx-auto -mt-16 relative z-30 px-4">
+        <div class="bg-white rounded-xl shadow-2xl border border-gray-100 p-6 md:p-8">
+            <!-- Tabs for booking type -->
+            <div class="flex border-b border-gray-100 pb-4 mb-6 text-xs uppercase font-bold tracking-wider text-gray-500 space-x-6 overflow-x-auto">
+                <button id="tab-standard" onclick="setBookingTab('standard')" class="text-radisson-blue border-b-2 border-radisson-blue pb-2 flex items-center space-x-2">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Book Rooms</span>
+                </button>
+                <button id="tab-rewards" onclick="setBookingTab('rewards')" class="hover:text-radisson-blue pb-2 flex items-center space-x-2 whitespace-nowrap">
+                    <i class="fa-solid fa-crown text-radisson-accent"></i>
+                    <span>Points & Cash Rates</span>
+                </button>
+                <button id="tab-groups" onclick="setBookingTab('groups')" class="hover:text-radisson-blue pb-2 flex items-center space-x-2 whitespace-nowrap">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Umrah Group Rates (10+)</span>
+                </button>
+            </div>
+
+            <!-- Booking form details -->
+            <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-6 items-end">
+                <!-- Check-in input -->
+                <div class="flex flex-col space-y-2">
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-gray-500 flex items-center">
+                        <i class="fa-solid fa-calendar-plus text-radisson-accent mr-1"></i> Check-in Date
+                    </label>
+                    <input type="date" id="checkin-date" class="bg-gray-50 border border-gray-200 rounded px-4 py-3 focus:outline-none focus:ring-1 focus:ring-radisson-accent text-sm font-semibold text-gray-800">
+                </div>
+                
+                <!-- Check-out input -->
+                <div class="flex flex-col space-y-2">
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-gray-500 flex items-center">
+                        <i class="fa-solid fa-calendar-minus text-radisson-accent mr-1"></i> Check-out Date
+                    </label>
+                    <input type="date" id="checkout-date" class="bg-gray-50 border border-gray-200 rounded px-4 py-3 focus:outline-none focus:ring-1 focus:ring-radisson-accent text-sm font-semibold text-gray-800">
+                </div>
+
+                <!-- Guests Configuration -->
+                <div class="flex flex-col space-y-2">
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-gray-500 flex items-center">
+                        <i class="fa-solid fa-user-group text-radisson-accent mr-1"></i> Guests & Rooms
+                    </label>
+                    <select id="booking-guests" class="bg-gray-50 border border-gray-200 rounded px-4 py-3 focus:outline-none focus:ring-1 focus:ring-radisson-accent text-sm font-semibold text-gray-800">
+                        <option value="1-1">1 Room, 1 Guest</option>
+                        <option value="1-2" selected>1 Room, 2 Guests</option>
+                        <option value="1-3">1 Room, 3 Guests</option>
+                        <option value="1-4">1 Room, 4 Family Guests</option>
+                        <option value="2-4">2 Rooms, 4 Guests</option>
+                    </select>
+                </div>
+
+                <!-- Special Rates Dropdown (Corporate/Promo/Loyalty) -->
+                <div class="flex flex-col space-y-2">
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-gray-500 flex items-center">
+                        <i class="fa-solid fa-tags text-radisson-accent mr-1"></i> Special Rates
+                    </label>
+                    <div class="relative">
+                        <select id="booking-rate-type" onchange="toggleSpecialRateInput()" class="w-full bg-gray-50 border border-gray-200 rounded px-4 py-3 focus:outline-none focus:ring-1 focus:ring-radisson-accent text-sm font-semibold text-gray-800">
+                            <option value="best">Standard Best Rate</option>
+                            <option value="rewards">Verta Rewards Member</option>
+                            <option value="promo">Promo Code</option>
+                            <option value="corporate">Corporate Account ID</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button onclick="executeBookingSearch()" class="bg-radisson-accent text-white py-3.5 px-4 uppercase text-xs font-bold tracking-widest hover:bg-radisson-blue transition duration-300 rounded shadow-md flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search Rooms</span>
+                </button>
+            </div>
+
+            <!-- Dynamic Input Container for Code verification -->
+            <div id="special-code-box" class="hidden mt-4 pt-4 border-t border-gray-100 flex items-center space-x-4">
+                <div class="flex-1 max-w-xs">
+                    <input type="text" id="special-rate-code" placeholder="Enter Code Here..." class="w-full bg-gray-50 border border-gray-200 rounded px-4 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-radisson-accent">
+                </div>
+                <span class="text-xs text-green-600 font-semibold flex items-center">
+                    <i class="fa-solid fa-circle-check mr-1"></i> Discount code will be calculated at checkout.
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- OVERVIEW / ABOUT -->
+    <section id="about" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-radisson-accent mb-4 block">Refined Sanctuary</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-radisson-blue mb-6">Designed For Peace, Focused On Prayer</h2>
+                <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                    Perfectly situated in the Al Aziziyah District of Makkah, <span class="dynamic-logo-name">Verta Hotel</span> serves as a pristine, modern haven for pilgrims and business travelers alike. Inspired by international brand standards, we focus on elegant design, peaceful layouts, and round-the-clock convenience.
+                </p>
+                <p class="text-sm text-gray-600 leading-relaxed mb-8">
+                    Enjoy high-speed fiber internet, fine Arabic dining configurations, and secure luggage storage to ensure you can complete your Umrah or Hajj rituals in absolute peace of mind.
+                </p>
+                <div class="flex space-x-6">
+                    <div class="border-l-4 border-radisson-accent pl-4">
+                        <span class="block text-2xl font-serif font-bold text-radisson-blue dynamic-distance-label">3.2 km</span>
+                        <span class="text-xs text-gray-400 font-bold uppercase tracking-widest">To Masjid al-Haram</span>
+                    </div>
+                    <div class="border-l-4 border-radisson-accent pl-4">
+                        <span class="block text-2xl font-serif font-bold text-radisson-blue">24/7</span>
+                        <span class="text-xs text-gray-400 font-bold uppercase tracking-widest">Free Private Shuttles</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative h-[450px] rounded-2xl overflow-hidden shadow-xl bg-gray-200">
+                <!-- Hotel facade photo, fallback to user-defined dynamic image -->
+                <img id="dynamic-facade-img" src="Verta .jpg" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700" alt="Verta Hotel Makkah Front Vista" onerror="this.src='https://placehold.co/800x450/0f2c59/ffffff?text=Verta+Hotel+Facade'">
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPLORE ACCOMMODATIONS WITH INTERACTIVE GRID, FILTER & REAL IMAGES -->
+    <section id="rooms" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-xs font-bold uppercase tracking-widest text-radisson-accent mb-4">Accommodations Catalog</h2>
+            <h3 class="text-3xl md:text-4xl font-serif font-bold text-radisson-blue">Refined Living Spaces</h3>
+            <p class="text-xs text-gray-500 max-w-lg mx-auto mt-3">Select your room type. Filter our options by view type and luxury tier to meet your spiritual pilgrimage requirements.</p>
+        </div>
+
+        <!-- Interactive Category Filters -->
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+            <button onclick="filterRooms('all')" id="filter-all" class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest bg-radisson-blue text-white shadow-md transition">All Living Spaces</button>
+            <button onclick="filterRooms('standard')" id="filter-standard" class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 transition">Rooms</button>
+            <button onclick="filterRooms('suite')" id="filter-suite" class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 transition">Suites</button>
+            <button onclick="filterRooms('haram')" id="filter-haram" class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 transition">Haram View</button>
+        </div>
+        
+        <!-- Filterable Room Cards Grid (Populated dynamically via JavaScript for live editing) -->
+        <div id="rooms-grid" class="grid md:grid-cols-3 gap-10">
+            <!-- Rendered dynamically on boot -->
+        </div>
+    </section>
+
+    <!-- INTERACTIVE VIRTUAL TOUR & HARAM VIEW GALLERY -->
+    <section id="room-tour" class="py-24 bg-[#FAF7F2] border-t border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-radisson-accent mb-4 block">Visual Immersive Experience</span>
+                <h3 class="text-3xl md:text-4xl font-serif font-bold text-radisson-blue">Virtual Gallery & Room Tour</h3>
+                <p class="text-xs text-gray-500 max-w-lg mx-auto mt-3">Browse our curated collection of spiritual vistas, luxurious suites, and exquisite hospitality details before you check-in.</p>
+            </div>
+
+            <!-- Gallery Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterGallery('haram-view')" id="gal-btn-haram-view" class="gallery-tab-btn px-5 py-2.5 rounded text-xs font-bold uppercase tracking-widest bg-radisson-blue text-white shadow transition">
+                    <i class="fa-solid fa-mosque mr-2 text-radisson-accent"></i>Haram View Vistas
+                </button>
+                <button onclick="filterGallery('luxury-suite')" id="gal-btn-luxury-suite" class="gallery-tab-btn px-5 py-2.5 rounded text-xs font-bold uppercase tracking-widest bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 transition">
+                    <i class="fa-solid fa-crown mr-2 text-radisson-accent"></i>Luxury Suites
+                </button>
+                <button onclick="filterGallery('standard-room')" id="gal-btn-standard-room" class="gallery-tab-btn px-5 py-2.5 rounded text-xs font-bold uppercase tracking-widest bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 transition">
+                    <i class="fa-solid fa-bed mr-2 text-radisson-accent"></i>Room Interior Details
+                </button>
+                <button onclick="filterGallery('amenities')" id="gal-btn-amenities" class="gallery-tab-btn px-5 py-2.5 rounded text-xs font-bold uppercase tracking-widest bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 transition">
+                    <i class="fa-solid fa-mug-saucer mr-2 text-radisson-accent"></i>Premium Amenities
+                </button>
+            </div>
+
+            <!-- Tour Gallery Grid (Populated dynamically via JavaScript for live picture modifications) -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Rendered dynamically on boot -->
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND ADVANTAGES BANNER & TRUST POINTS (Radisson Style) -->
+    <section id="advantages" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-xs font-bold uppercase tracking-widest text-radisson-accent mb-4">Direct Booking Perks</h2>
+            <h3 class="text-3xl md:text-4xl font-serif font-bold text-radisson-blue">Why Book Directly at Verta Hotel?</h3>
+            <p class="text-sm text-gray-500 max-w-xl mx-auto mt-4">Enjoy the security, rewards, and personal hospitality that come exclusively with booking direct with us.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Advantage 1 -->
+            <div class="bg-white p-6 rounded-lg border border-gray-100 shadow-sm text-center hover-lift">
+                <div class="w-12 h-12 bg-radisson-blue/5 rounded-full flex items-center justify-center mx-auto mb-4 text-radisson-blue">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                </div>
+                <h4 class="text-sm font-bold uppercase tracking-wider mb-2">Best Rate Guarantee</h4>
+                <p class="text-xs text-gray-500 leading-relaxed">Find a lower rate anywhere online? We'll match it and give you an extra 10% discount on your entire stay.</p>
+            </div>
+            
+            <!-- Advantage 2 -->
+            <div class="bg-white p-6 rounded-lg border border-gray-100 shadow-sm text-center hover-lift">
+                <div class="w-12 h-12 bg-radisson-blue/5 rounded-full flex items-center justify-center mx-auto mb-4 text-radisson-blue">
+                    <i class="fa-solid fa-mug-saucer text-xl"></i>
+                </div>
+                <h4 class="text-sm font-bold uppercase tracking-wider mb-2">Complementary Breakfast</h4>
+                <p class="text-xs text-gray-500 leading-relaxed">Book directly through our website to receive daily complimentary luxury Arabic-Western buffet breakfast.</p>
+            </div>
+
+            <!-- Advantage 3 -->
+            <div class="bg-white p-6 rounded-lg border border-gray-100 shadow-sm text-center hover-lift">
+                <div class="w-12 h-12 bg-radisson-blue/5 rounded-full flex items-center justify-center mx-auto mb-4 text-radisson-blue">
+                    <i class="fa-solid fa-clock-rotate-left text-xl"></i>
+                </div>
+                <h4 class="text-sm font-bold uppercase tracking-wider mb-2">Flexible Cancellation</h4>
+                <p class="text-xs text-gray-500 leading-relaxed">Travel schedules change, especially for pilgrims. Enjoy free changes and cancellations up to 24 hours before check-in.</p>
+            </div>
+
+            <!-- Advantage 4 -->
+            <div class="bg-white p-6 rounded-lg border border-gray-100 shadow-sm text-center hover-lift">
+                <div class="w-12 h-12 bg-radisson-blue/5 rounded-full flex items-center justify-center mx-auto mb-4 text-radisson-blue">
+                    <i class="fa-solid fa-kaaba text-xl"></i>
+                </div>
+                <h4 class="text-sm font-bold uppercase tracking-wider mb-2">Haram Shuttle Priority</h4>
+                <p class="text-xs text-gray-500 leading-relaxed">Get guaranteed priority boarding cards for our regular private luxury coaches running directly to Masjid al-Haram.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL COMMEMORATIVE OFFERS SECTION WITH ACTUAL SCENIC PHOTOS -->
+    <section class="bg-radisson-blue py-20 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-radisson-accent mb-3">Seasonal Packages</h2>
+                    <h3 class="text-3xl md:text-4xl font-serif font-bold text-white">Featured Exclusives & Deals</h3>
+                </div>
+                <p class="text-xs text-white/70 max-w-md mt-4 md:mt-0 leading-relaxed">
+                    Elevate your spiritual journey with thoughtfully curated hotel package experiences tailored for individuals and families coming to Makkah.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Offer Card 1 -->
+                <div class="bg-white/5 border border-white/10 rounded-lg overflow-hidden group hover:bg-white/10 transition duration-300">
+                    <div class="relative h-56 bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1565552645632-d7c5f7ebe166?auto=format&fit=crop&w=800&q=80" alt="Umrah Package" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-radisson-accent text-white text-[10px] font-bold uppercase px-3 py-1 tracking-wider rounded">Best Seller</div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold mb-2">Ultimate Umrah Package</h4>
+                        <p class="text-xs text-white/80 leading-relaxed mb-4">Includes 3 nights in a Family Suite, complimentary Half-Board dining, and express private Haram transfers.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold"><span class="text-radisson-accent" data-currency-symbol="SR">SR</span> <span data-rate="450">450</span><span class="text-[10px] font-light text-white/60"> / Night</span></span>
+                            <button onclick="scrollToBooking('Family Suite')" class="text-xs uppercase font-bold text-radisson-accent hover:text-white transition">Book Deal <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Card 2 -->
+                <div class="bg-white/5 border border-white/10 rounded-lg overflow-hidden group hover:bg-white/10 transition duration-300">
+                    <div class="relative h-56 bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1591604129939-f1edd4d9f7fa?auto=format&fit=crop&w=800&q=80" alt="Haram View Offer" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-radisson-accent text-white text-[10px] font-bold uppercase px-3 py-1 tracking-wider rounded">Special View</div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold mb-2">Early Bird Haram View Offer</h4>
+                        <p class="text-xs text-white/80 leading-relaxed mb-4">Book 21 days in advance and get upgraded to standard high-floor views overlooking the beautiful skyline.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold"><span class="text-radisson-accent" data-currency-symbol="SR">SR</span> <span data-rate="320">320</span><span class="text-[10px] font-light text-white/60"> / Night</span></span>
+                            <button onclick="scrollToBooking('Deluxe Suite')" class="text-xs uppercase font-bold text-radisson-accent hover:text-white transition">Book Deal <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Card 3 -->
+                <div class="bg-white/5 border border-white/10 rounded-lg overflow-hidden group hover:bg-white/10 transition duration-300">
+                    <div class="relative h-56 bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80" alt="Stay and Save" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-radisson-accent text-white text-[10px] font-bold uppercase px-3 py-1 tracking-wider rounded">Stay 5 Save 20%</div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold mb-2">Extended Spiritual Retreat</h4>
+                        <p class="text-xs text-white/80 leading-relaxed mb-4">Settle down for your spiritual exercises. Stay 5 nights or more and enjoy deep discounts plus dry cleaning services.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold"><span class="text-radisson-accent" data-currency-symbol="SR">SR</span> <span data-rate="280">280</span><span class="text-[10px] font-light text-white/60"> / Night</span></span>
+                            <button onclick="scrollToBooking('Standard Room')" class="text-xs uppercase font-bold text-radisson-accent hover:text-white transition">Book Deal <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE DISCOVERY EXPERIENCES TABS -->
+    <section id="experiences" class="bg-gray-50 py-24 border-t border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-radisson-accent mb-4 font-sans">Verta Highlights</h2>
+                <h3 class="text-3xl md:text-4xl font-serif font-bold text-radisson-blue">Designed For Pilgrimage Success</h3>
+                <p class="text-xs text-gray-500 max-w-lg mx-auto mt-3">We go beyond comfortable bedding to satisfy all aspects of your holy travel itinerary.</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex justify-center border-b border-gray-200 max-w-2xl mx-auto mb-12 text-sm">
+                <button onclick="toggleExperienceTab('dining')" id="btn-exp-dining" class="flex-1 py-4 text-center border-b-2 border-radisson-blue text-radisson-blue font-bold tracking-wide uppercase transition">
+                    <i class="fa-solid fa-utensils mr-2 text-radisson-accent"></i>Dining Options
+                </button>
+                <button onclick="toggleExperienceTab('shuttle')" id="btn-exp-shuttle" class="flex-1 py-4 text-center border-b-2 border-transparent text-gray-500 font-bold tracking-wide uppercase hover:text-radisson-blue transition">
+                    <i class="fa-solid fa-bus mr-2 text-radisson-accent"></i>Haram Shuttles
+                </button>
+                <button onclick="toggleExperienceTab('prayer')" id="btn-exp-prayer" class="flex-1 py-4 text-center border-b-2 border-transparent text-gray-500 font-bold tracking-wide uppercase hover:text-radisson-blue transition">
+                    <i class="fa-solid fa-mosque mr-2 text-radisson-accent"></i>Prayer Halls
+                </button>
+            </div>
+
+            <!-- Experience Tab Content Blocks -->
+            <div class="max-w-5xl mx-auto">
+                <!-- Dining Tab -->
+                <div id="exp-tab-dining" class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-xs font-bold text-radisson-accent uppercase tracking-widest mb-3 block">Halal Culinary Mastery</span>
+                        <h4 class="text-2xl font-serif font-bold text-radisson-blue mb-4">Verta Fine Dining Resto & Cafe</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed mb-6">
+                            Indulge in our masterfully crafted international and local menus. Our chefs prepare premium Arabic coffee, traditional Saudi dates, succulent Kabsa, and refreshing Middle Eastern mezzes in a tranquil, family-friendly setting.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex items-center space-x-2 text-xs font-semibold text-gray-700">
+                                <i class="fa-solid fa-circle-check text-green-600"></i>
+                                <span>100% Halal Certified</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-xs font-semibold text-gray-700">
+                                <i class="fa-solid fa-circle-check text-green-600"></i>
+                                <span>24-Hour Room Service</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-xs font-semibold text-gray-700">
+                                <i class="fa-solid fa-circle-check text-green-600"></i>
+                                <span>Pilgrim Box Lunches</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-xs font-semibold text-gray-700">
+                                <i class="fa-solid fa-circle-check text-green-600"></i>
+                                <span>Special Diet Menus</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h-80 rounded-xl overflow-hidden bg-gray-100 shadow-md">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover" alt="Luxury Dining Buffet">
+                    </div>
+                </div>
+
+                <!-- Shuttle Tab -->
+                <div id="exp-tab-shuttle" class="hidden grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-xs font-bold text-radisson-accent uppercase tracking-widest mb-3 block">24/7 Dedicated Transportation</span>
+                        <h4 class="text-2xl font-serif font-bold text-radisson-blue mb-4">Complimentary Haram Shuttle Bus</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed mb-6">
+                            Never worry about navigation or parking. Our premium, air-conditioned guest coaches travel directly between Verta Hotel and the main terminals of Masjid al-Haram every 15 minutes, synchronized seamlessly to the five daily prayer timings.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-radisson-accent/10 text-radisson-accent rounded px-2 py-1 text-xs font-bold">15m</div>
+                                <p class="text-xs text-gray-600 font-medium">Frequent departures from lobby platform.</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-radisson-accent/10 text-radisson-accent rounded px-2 py-1 text-xs font-bold">VIP</div>
+                                <p class="text-xs text-gray-600 font-medium">Priority boarding passes issued upon check-in.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h-80 rounded-xl overflow-hidden bg-gray-100 shadow-md">
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover" alt="Haram Transit Coach">
+                    </div>
+                </div>
+
+                <!-- Prayer Tab -->
+                <div id="exp-tab-prayer" class="hidden grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-xs font-bold text-radisson-accent uppercase tracking-widest mb-3 block">Spiritual Serenity Within</span>
+                        <h4 class="text-2xl font-serif font-bold text-radisson-blue mb-4">Dedicated Prayer Halls & Ablution Rooms</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed mb-6">
+                            For days when you stay in, Verta provides separate, spacious, beautifully decorated prayer halls for men and women, featuring direct crystal-clear audio feeds from the Haram. Fully equipped traditional ablution areas are available adjacent to the halls.
+                        </p>
+                        <ul class="text-xs space-y-2 font-medium text-gray-700">
+                            <li><i class="fa-solid fa-kaaba text-radisson-accent mr-2"></i> Dedicated Qibla markings in all rooms.</li>
+                            <li><i class="fa-solid fa-book-quran text-radisson-accent mr-2"></i> Holy Quran copies in multiple languages.</li>
+                            <li><i class="fa-solid fa-volume-high text-radisson-accent mr-2"></i> Live prayer audio broadcasting inside.</li>
+                        </ul>
+                    </div>
+                    <div class="h-80 rounded-xl overflow-hidden bg-gray-100 shadow-md">
+                        <img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover" alt="Elegant Prayer Space">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RADISSON REWARDS COPYCAT: VERTA ELITE REWARDS WITH INTERACTIVE ENROLLMENT -->
+    <section id="loyalty" class="bg-radisson-dark text-white py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-15" style="background-image: url('https://images.unsplash.com/photo-1591604129939-f1edd4d9f7fa?auto=format&fit=crop&w=1920&q=80')"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-xs font-bold text-radisson-accent uppercase tracking-widest mb-2 block">Verta Elite Club</span>
+                <h3 class="text-4xl font-serif font-bold text-white mb-6">Join Verta Rewards, Earn Points, Stay Elegantly</h3>
+                <p class="text-sm text-gray-300 leading-relaxed mb-6">
+                    Unlock exclusive room rates, earning points on every booking redeemable for free nights, guaranteed late check-outs, and priority upgrades in the Holy City.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-circle-check text-radisson-accent text-lg"></i>
+                        <span class="text-xs font-medium text-gray-200">Instant 10% Member-Only Discounts</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-circle-check text-radisson-accent text-lg"></i>
+                        <span class="text-xs font-medium text-gray-200">Complimentary room upgrades on arrival (subject to availability)</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-circle-check text-radisson-accent text-lg"></i>
+                        <span class="text-xs font-medium text-gray-200">Accumulate and swap points for dining and gift hampers</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instant Interactive Loyalty Signup Form -->
+            <div class="bg-white text-radisson-dark p-8 rounded-xl shadow-2xl relative">
+                <div id="loyalty-form-container">
+                    <h4 class="text-lg font-bold mb-4 text-radisson-blue">Enroll Instantly Today</h4>
+                    <p class="text-xs text-gray-500 mb-6">It only takes a minute to unlock premium discounts on your upcoming booking.</p>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-[10px] font-bold uppercase tracking-wider text-gray-400">First Name</label>
+                                <input type="text" id="loyalty-fname" placeholder="Muhammad" class="w-full mt-1 border border-gray-200 rounded px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-radisson-accent">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Last Name</label>
+                                <input type="text" id="loyalty-lname" placeholder="Ali" class="w-full mt-1 border border-gray-200 rounded px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-radisson-accent">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Email Address</label>
+                            <input type="email" id="loyalty-email" placeholder="muhammad@example.com" class="w-full mt-1 border border-gray-200 rounded px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-radisson-accent">
+                        </div>
+                        <button onclick="registerLoyaltyUser()" class="w-full bg-radisson-accent hover:bg-radisson-blue text-white py-3 rounded text-xs font-bold uppercase tracking-wider transition duration-300">
+                            Join Now & Save 10%
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Successful Membership Card Mockup View -->
+                <div id="loyalty-success-container" class="hidden text-center py-6">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-circle-check text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-radisson-blue mb-1">Welcome to Verta Elite!</h4>
+                    <p class="text-xs text-gray-500 mb-6">Your loyalty pricing has been activated automatically.</p>
+                    
+                    <!-- Membership Card Graphic -->
+                    <div class="bg-gradient-to-r from-radisson-blue to-blue-900 text-white rounded-lg p-6 text-left shadow-lg border border-radisson-accent relative overflow-hidden">
+                        <div class="absolute right-2 bottom-2 text-white/5 text-8xl font-serif">VE</div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h5 class="text-[9px] font-bold uppercase tracking-widest text-radisson-accent">Verta Rewards</h5>
+                                <span class="text-[10px] font-medium text-white/80">ELITE TIER MEMBER</span>
+                            </div>
+                            <i class="fa-solid fa-crown text-radisson-accent text-lg"></i>
+                        </div>
+                        <p id="loyalty-card-name" class="text-sm font-bold uppercase tracking-wide">Muhammad Ali</p>
+                        <div class="flex justify-between items-end mt-4">
+                            <div>
+                                <span class="text-[8px] uppercase text-white/50 block">MEMBER ID</span>
+                                <span id="loyalty-card-id" class="text-[10px] font-semibold tracking-widest text-radisson-accent">VE-8849-MAK</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-white uppercase bg-white/10 px-2 py-0.5 rounded">10% Off Enabled</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILED HOTEL LOCATION & LIVE EMBEDDED MAP -->
+    <section id="location" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-xs font-bold text-radisson-accent uppercase tracking-widest mb-3 block">Central Aziziyah Location</span>
+                <h3 class="text-3xl md:text-4xl font-serif font-bold text-radisson-blue mb-6">Easily Accessible Location in Makkah</h3>
+                <p class="text-xs text-gray-600 leading-relaxed mb-6">
+                    Located in the prime Al Aziziyah district, <span class="dynamic-logo-name">Verta Hotel Makkah</span> provides rapid, direct road links into the holy sanctuary. Guests can complete their Umrah and return to clean, peaceful surroundings away from intense sanctuary congestion.
+                </p>
+
+                <!-- Distances Table -->
+                <div class="space-y-4 border-t border-gray-100 pt-6">
+                    <div class="flex justify-between items-center text-xs font-semibold">
+                        <span class="flex items-center text-gray-700">
+                            <i class="fa-solid fa-kaaba text-radisson-accent w-6"></i>Al-Masjid an-Haram
+                        </span>
+                        <span class="text-gray-500"><span class="dynamic-distance-label">3.2 km</span> (5 mins via Shuttle)</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs font-semibold">
+                        <span class="flex items-center text-gray-700">
+                            <i class="fa-solid fa-mountain text-radisson-accent w-6"></i>Mina (Holy Site)
+                        </span>
+                        <span class="text-gray-500">2.5 km (3 mins drive)</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs font-semibold">
+                        <span class="flex items-center text-gray-700">
+                            <i class="fa-solid fa-plane text-radisson-accent w-6"></i>Jeddah Airport (KAIA)
+                        </span>
+                        <span class="text-gray-500">96 km (70 mins drive)</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs font-semibold">
+                        <span class="flex items-center text-gray-700">
+                            <i class="fa-solid fa-train text-radisson-accent w-6"></i>Haramain High-Speed Rail Station
+                        </span>
+                        <span class="text-gray-500">7.2 km (8 mins taxi drive)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Embedded Interactive Map -->
+            <div class="h-[400px] rounded-xl overflow-hidden shadow-lg border border-gray-200">
+                <iframe 
+                    class="w-full h-full border-0" 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1012!2d39.8542123!3d21.4210157!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c205d4094e0869%3A0x93e1b02c475df77a!2zVmVydGEgSG90ZWwgTWFra2FoINmB2YbYr9mCINmB2YrYsdiq2Kcg2YXZg9ip!5e0!3m2!1sen!2ssa!4v1700000000000" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORPORATE STYLE FOOTER -->
+    <footer class="bg-radisson-blue text-white/80 py-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <div class="flex items-center space-x-3 mb-4">
+                    <img src="image_0d430d.png" alt="Verta Logo" class="h-10 w-auto object-contain rounded shadow-md" onerror="this.src='https://placehold.co/40x40/ef4444/ffffff?text=V'">
+                    <h4 class="text-lg font-bold text-white uppercase dynamic-logo-name">VERTA HOTEL</h4>
+                </div>
+                <p class="text-xs leading-relaxed mb-6">
+                    A luxurious, peaceful sanctuary located in the Al Aziziyah District of the Holy City of Makkah, Saudi Arabia. Committed to seamless pilgrim experiences.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white hover:text-radisson-accent transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="text-white hover:text-radisson-accent transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="text-white hover:text-radisson-accent transition"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h5 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Explore More</h5>
+                <ul class="text-xs space-y-3">
+                    <li><a href="#about" class="hover:text-radisson-accent transition">Hotel Overview</a></li>
+                    <li><a href="#rooms" class="hover:text-radisson-accent transition">Our Luxury Rooms</a></li>
+                    <li><a href="#room-tour" class="hover:text-radisson-accent transition">Room Tour & Gallery</a></li>
+                    <li><a href="#loyalty" class="hover:text-radisson-accent transition">Join Loyalty Rewards</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Support & Contact</h5>
+                <ul class="text-xs space-y-3">
+                    <li><i class="fa-solid fa-phone text-radisson-accent mr-2"></i><span class="dynamic-phone-label">+966 12 550 XXXX</span></li>
+                    <li><i class="fa-solid fa-envelope text-radisson-accent mr-2"></i><span class="dynamic-email-label font-sans">reservations@vertahotels.com</span></li>
+                    <li><i class="fa-solid fa-location-dot text-radisson-accent mr-2"></i>Al Aziziyah Road, Makkah, KSA</li>
+                </ul>
+            </div>
+
+            <!-- Interactive Newsletter -->
+            <div>
+                <h5 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Receive Luxury Offers</h5>
+                <p class="text-xs mb-4">Subscribe to our newsletter for exclusive holiday promotions & seasonal Umrah packages.</p>
+                <div class="flex">
+                    <input type="email" placeholder="Email Address" class="bg-white/15 border border-white/15 rounded-l text-xs px-3 py-2 text-white focus:outline-none w-full">
+                    <button onclick="subscribeNewsletter()" class="bg-radisson-accent text-white px-4 rounded-r hover:bg-white hover:text-radisson-blue transition duration-300">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </div>
+                <p id="newsletter-response" class="hidden text-xs text-green-500 font-semibold mt-2"><i class="fa-solid fa-circle-check mr-1"></i> Subscribed successfully!</p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between text-xs">
+            <p>&copy; 2026 <span class="dynamic-logo-name font-bold">Verta Hotel Makkah</span> (Aziziyah). Operated under Radisson-ecosystem inspired standards. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-radisson-accent transition">Terms of Service</a>
+                <a href="#" class="hover:text-radisson-accent transition">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE ROOM TOUR DETAIL MODAL (With Carousel and Amenities) -->
+    <div id="roomModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <!-- Backdrop Blur -->
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeRoomModal()"></div>
+        
+        <div class="bg-white w-full max-w-2xl relative rounded-xl overflow-hidden z-50 shadow-2xl flex flex-col max-h-[90vh]">
+            <!-- Close Button -->
+            <button onclick="closeRoomModal()" class="absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 rounded-full w-8 h-8 flex items-center justify-center font-bold z-50 shadow transition">✕</button>
+            
+            <div class="overflow-y-auto custom-scrollbar">
+                <!-- Room Banner Image -->
+                <div class="relative h-64 bg-gray-200">
+                    <img id="modalImg" src="" class="w-full h-full object-cover" alt="Selected Guestroom">
+                    <div class="absolute bottom-4 left-4 bg-radisson-blue/90 text-white px-3 py-1.5 rounded text-xs font-bold uppercase tracking-widest flex items-center">
+                        <i class="fa-solid fa-hotel mr-2 text-radisson-accent"></i>Verta Luxury Interior Tour
+                    </div>
+                </div>
+
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 id="modalTitle" class="text-2xl font-serif font-bold text-radisson-blue"></h3>
+                            <p class="text-xs text-gray-500 mt-1">Accommodates: up to 3 Guests • Room View Option available</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest block">Standard Rate</span>
+                            <span class="text-xl font-bold text-radisson-blue"><span class="text-radisson-accent" data-currency-symbol="SR">SR</span> <span id="modal-base-rate">220</span></span>
+                        </div>
+                    </div>
+
+                    <p id="modalDesc" class="text-xs text-gray-600 leading-relaxed mb-6"></p>
+
+                    <!-- Room Specific Specs -->
+                    <div class="mb-6">
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3 border-b pb-1">Included Guest Amenities</h4>
+                        <div id="modal-amenities-container" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-gray-700">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Room Tour Interactive Buttons -->
+                    <div class="flex space-x-4 border-t border-gray-100 pt-6">
+                        <button onclick="triggerQuickCheckout()" class="flex-1 bg-radisson-accent text-white py-3 px-6 rounded text-xs font-bold uppercase tracking-widest hover:bg-radisson-blue transition duration-300 shadow-md">
+                            Reserve This Room Now
+                        </button>
+                        <button onclick="closeRoomModal()" class="border border-gray-200 hover:bg-gray-50 text-gray-600 px-6 py-3 rounded text-xs font-bold uppercase tracking-widest transition">
+                            Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIMULATED QUICK BOOKING CHECKOUT MODAL (Radisson Flow) -->
+    <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <!-- Backdrop Blur -->
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeCheckoutModal()"></div>
+        
+        <div class="bg-white w-full max-w-lg relative rounded-xl overflow-hidden z-50 shadow-2xl flex flex-col max-h-[95vh]">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-gray-400 hover:text-black font-bold z-50">✕</button>
+            
+            <div class="p-8 overflow-y-auto custom-scrollbar">
+                <!-- Header -->
+                <div class="text-center mb-6">
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-radisson-accent bg-radisson-accent/15 px-3 py-1 rounded">Verta Reservation Form</span>
+                    <h3 class="text-xl font-bold text-radisson-blue mt-3">Finalize Your Reservation</h3>
+                </div>
+
+                <!-- Simulated Booking Details Recap -->
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-100 mb-6">
+                    <div class="flex justify-between text-xs mb-2">
+                        <span class="text-gray-500">Selected Accommodation:</span>
+                        <span id="checkout-room-name" class="font-bold text-radisson-blue">Standard Room</span>
+                    </div>
+                    <div class="flex justify-between text-xs mb-2">
+                        <span class="text-gray-500">Rate Plan:</span>
+                        <span id="checkout-rate-plan" class="font-bold text-green-600">Standard Direct Best Rate</span>
+                    </div>
+                    <div class="flex justify-between text-xs border-t pt-2 mt-2">
+                        <span class="text-gray-700 font-bold">Total Price per Night:</span>
+                        <span class="font-extrabold text-radisson-blue"><span class="text-radisson-accent" data-currency-symbol="SR">SR</span> <span id="checkout-total-price">220</span></span>
+                    </div>
+                </div>
+
+                <!-- Input form fields -->
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Primary Contact Person</label>
+                        <input type="text" id="checkout-fullname" placeholder="Muhammad Ali" class="w-full mt-1 border border-gray-200 rounded px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-radisson-accent">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Email Address</label>
+                            <input type="email" id="checkout-email" placeholder="muhammad@example.com" class="w-full mt-1 border border-gray-200 rounded px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-radisson-accent">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold uppercase tracking-wider text-gray-500">WhatsApp / Phone</label>
+                            <input type="text" id="checkout-phone" placeholder="+966 50 XXX XXXX" class="w-full mt-1 border border-gray-200 rounded px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-radisson-accent">
+                        </div>
+                    </div>
+                    
+                    <!-- Premium Multi-channel Payment Selector -->
+                    <div>
+                        <label class="text-[10px] font-bold uppercase tracking-widest text-gray-500 flex items-center mb-2">
+                            <i class="fa-solid fa-credit-card text-radisson-accent mr-1"></i> Payment Method
+                        </label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button type="button" onclick="selectPaymentMethod('cash')" id="pay-btn-cash" class="pay-method-btn border-2 border-radisson-accent bg-radisson-accent/5 p-2 rounded flex flex-col items-center justify-center text-center transition-all">
+                                <i class="fa-solid fa-wallet text-sm text-radisson-accent mb-1"></i>
+                                <span class="text-[10px] font-bold text-radisson-blue block">Cash at Desk</span>
+                            </button>
+                            <button type="button" onclick="selectPaymentMethod('card')" id="pay-btn-card" class="pay-method-btn border border-gray-200 p-2 rounded flex flex-col items-center justify-center text-center transition-all hover:bg-gray-50">
+                                <i class="fa-regular fa-credit-card text-sm text-gray-500 mb-1"></i>
+                                <span class="text-[10px] font-bold text-gray-700 block">Credit Card</span>
+                            </button>
+                            <button type="button" onclick="selectPaymentMethod('tamara')" id="pay-btn-tamara" class="pay-method-btn border border-gray-200 p-2 rounded flex flex-col items-center justify-center text-center transition-all hover:bg-gray-50">
+                                <span class="text-xs font-black text-[#FF6347] mb-0.5 tracking-tight uppercase">Tamara</span>
+                                <span class="text-[8px] text-gray-400 block font-medium leading-none">Split in 4</span>
+                            </button>
+                            <button type="button" onclick="selectPaymentMethod('tabby')" id="pay-btn-tabby" class="pay-method-btn border border-gray-200 p-2 rounded flex flex-col items-center justify-center text-center transition-all hover:bg-gray-50">
+                                <span class="text-xs font-black text-[#00E5A3] mb-0.5 tracking-tight uppercase">Tabby</span>
+                                <span class="text-[8px] text-gray-400 block font-medium leading-none">Pay in 4</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Payment Forms Container -->
+                    <div id="dynamic-payment-details" class="bg-gray-50 border border-gray-100 p-3 rounded-lg text-xs">
+                        <div id="pay-info-cash" class="space-y-1">
+                            <p class="text-green-700 font-bold flex items-center">
+                                <i class="fa-solid fa-circle-check mr-1"></i> Cash on Arrival Selected
+                            </p>
+                            <p class="text-gray-500 text-[10px]">No payment or credit card deposit is required right now. All dues will be paid during check-in.</p>
+                        </div>
+
+                        <div id="pay-info-card" class="hidden space-y-3">
+                            <p class="text-radisson-blue font-bold text-[11px] uppercase tracking-wider">Credit or Debit Card Details</p>
+                            <div class="space-y-2">
+                                <input type="text" placeholder="Cardholder Name" class="w-full border rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-radisson-accent">
+                                <input type="text" placeholder="Card Number (4111 2222 3333 4444)" class="w-full border rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-radisson-accent">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="text" placeholder="MM/YY" class="w-full border rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-radisson-accent">
+                                    <input type="password" placeholder="CVV" class="w-full border rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-radisson-accent">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="pay-info-tamara" class="hidden space-y-2">
+                            <p class="text-[#FF6347] font-black uppercase tracking-wider text-[11px]">Split with Tamara</p>
+                            <p class="text-gray-600 text-[10px]">Divide your booking amount into 4 easy, interest-free monthly payments. No hidden admin fees.</p>
+                            <div>
+                                <label class="text-[9px] font-bold uppercase text-gray-400">Linked Phone Number</label>
+                                <div class="flex mt-1">
+                                    <span class="bg-gray-200 border border-r-0 rounded-l px-2.5 py-1 text-xs flex items-center text-gray-500 font-bold">+966</span>
+                                    <input type="tel" placeholder="5XXXXXXXX" class="w-full border rounded-r px-2.5 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-[#FF6347]">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="pay-info-tabby" class="hidden space-y-2">
+                            <p class="text-[#00E5A3] font-black uppercase tracking-wider text-[11px]">Pay later with Tabby</p>
+                            <p class="text-gray-600 text-[10px]">Pay over 4 monthly installments with 0% interest. Simply enter your mobile linked to Tabby.</p>
+                            <div>
+                                <label class="text-[9px] font-bold uppercase text-gray-400">Linked Phone Number</label>
+                                <div class="flex mt-1">
+                                    <span class="bg-gray-200 border border-r-0 rounded-l px-2.5 py-1 text-xs flex items-center text-gray-500 font-bold">+966</span>
+                                    <input type="tel" placeholder="5XXXXXXXX" class="w-full border rounded-r px-2.5 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-[#00E5A3]">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="confirmSimulatedBooking()" class="w-full bg-radisson-accent hover:bg-radisson-blue text-white py-3.5 rounded text-xs font-bold uppercase tracking-wider transition duration-300 shadow-md">
+                        Confirm Guaranteed Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIMULATED SUCCESS CONFIRMATION MODAL -->
+    <div id="successModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <!-- Backdrop Blur -->
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeSuccessModal()"></div>
+        
+        <div class="bg-white w-full max-w-md relative rounded-xl overflow-hidden z-50 shadow-2xl p-8 text-center">
+            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-square-check text-3xl"></i>
+            </div>
+            
+            <span class="text-[10px] uppercase font-bold tracking-widest text-green-600">Booking Confirmed</span>
+            <h3 class="text-2xl font-serif font-bold text-radisson-blue mt-2 mb-4">Your Spiritual Journey Awaits!</h3>
+            
+            <p class="text-xs text-gray-500 leading-relaxed mb-6">
+                Thank you for selecting <span class="dynamic-logo-name font-bold">Verta Hotel Makkah</span>. Your reservation reference code is <strong id="checkout-ref-code" class="text-radisson-blue font-bold tracking-widest">VERTA-998492</strong>. A detailed summary itinerary has been compiled and dispatched to your email address.
+            </p>
+
+            <div class="bg-gray-50 p-4 rounded-lg border border-gray-100 text-left text-xs mb-6 space-y-2">
+                <p><strong>Primary Guest:</strong> <span id="summary-fullname">Muhammad Ali</span></p>
+                <p><strong>Room Accommodation:</strong> <span id="summary-room">Standard Room</span></p>
+                <p><strong>Payment Strategy:</strong> <span id="summary-payment" class="font-bold text-radisson-blue">Cash at Hotel</span></p>
+                <p><strong>Arrival Dates:</strong> Check email for detail validations.</p>
+                <p class="text-gray-500 italic">Please bring a copy of this confirmation card for accelerated desk check-in.</p>
+            </div>
+
+            <button onclick="closeSuccessModal()" class="w-full bg-radisson-blue hover:bg-radisson-accent text-white py-3 rounded text-xs font-bold uppercase tracking-wider transition">
+                Return to Homepage
+            </button>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE PHOTO LIGHTBOX VIEWPORT -->
+    <div id="lightboxModal" class="hidden fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/95 p-4 select-none">
+        <!-- Backdrop close -->
+        <div class="absolute inset-0 cursor-zoom-out" onclick="closeLightbox()"></div>
+        
+        <!-- Lightbox Content Box -->
+        <div class="relative max-w-4xl w-full z-10 flex flex-col items-center">
+            <button onclick="closeLightbox()" class="absolute -top-12 right-0 text-white hover:text-radisson-accent text-2xl transition duration-300 font-bold">
+                ✕ <span class="text-xs uppercase font-sans tracking-widest ml-1 font-normal">Close</span>
+            </button>
+            <div class="w-full max-h-[70vh] flex items-center justify-center overflow-hidden rounded-lg bg-gray-950">
+                <img id="lightboxImg" src="" alt="Expanded View" class="max-w-full max-h-[70vh] object-contain">
+            </div>
+            <div class="w-full text-center text-white mt-6 px-4">
+                <h4 id="lightboxTitle" class="text-lg font-serif font-bold text-radisson-accent"></h4>
+                <p id="lightboxDesc" class="text-xs text-gray-300 max-w-xl mx-auto mt-2 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SMART CONCIERGE CHATBOT INTEGRATION -->
+    <div id="chat-widget" class="fixed bottom-6 right-6 z-50">
+        <button id="chat-toggle" class="bg-radisson-blue text-white p-4 rounded-full shadow-2xl hover:bg-radisson-accent transition-all duration-300 hover:scale-105 flex items-center justify-center">
+            <i class="fa-solid fa-comment-dots text-xl"></i>
+            <span class="ml-2 text-xs font-bold hidden sm:inline-block pr-1">Concierge Assistant</span>
+        </button>
+    </div>
+
+    <div id="chat-window" class="hidden fixed bottom-24 right-6 w-80 md:w-96 bg-white shadow-2xl rounded-xl z-50 overflow-hidden border border-gray-100 flex flex-col">
+        <div class="bg-radisson-blue text-white p-4 font-bold flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-full bg-radisson-accent flex items-center justify-center text-white text-sm">
+                    <i class="fa-solid fa-kaaba"></i>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold">Verta Virtual Concierge</h4>
+                    <span class="text-[9px] text-green-400 flex items-center font-normal">
+                        <i class="fa-solid fa-circle text-[6px] mr-1"></i> Active Helpdesk
+                    </span>
+                </div>
+            </div>
+            <button onclick="toggleChat()" class="text-white hover:text-radisson-accent text-lg"><i class="fa-solid fa-circle-xmark"></i></button>
+        </div>
+        
+        <div id="chat-history" class="h-80 overflow-y-auto p-4 space-y-4 bg-[#F9FAFB] text-xs custom-scrollbar">
+            <!-- Bot message default -->
+            <div class="flex items-start space-x-2">
+                <div class="w-6 h-6 rounded-full bg-radisson-accent/20 text-radisson-accent flex items-center justify-center text-[10px] font-bold">V</div>
+                <div class="bg-white border border-gray-100 p-3 rounded-lg text-gray-700 max-w-[80%] leading-relaxed shadow-sm">
+                    Welcome to the Verta Hotel Makkah Helpdesk! I can assist you with our room options, distances to Masjid al-Haram, shuttle frequencies, or standard room rates. How may I guide you?
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Prompt helper tags -->
+        <div class="px-4 py-2 bg-gray-50 border-t border-gray-100 flex flex-wrap gap-2">
+            <button onclick="sendQuickPrompt('How far is the Holy Haram?')" class="bg-white hover:bg-gray-100 border text-gray-600 rounded px-2.5 py-1 text-[10px] font-medium">Distance to Haram?</button>
+            <button onclick="sendQuickPrompt('What are your room rates?')" class="bg-white hover:bg-gray-100 border text-gray-600 rounded px-2.5 py-1 text-[10px] font-medium">Rates?</button>
+            <button onclick="sendQuickPrompt('Do you have free shuttle?')" class="bg-white hover:bg-gray-100 border text-gray-600 rounded px-2.5 py-1 text-[10px] font-medium">Free Shuttle?</button>
+        </div>
+
+        <div class="p-3 border-t bg-white flex items-center">
+            <input id="chat-input" type="text" class="flex-1 bg-gray-50 border border-gray-100 rounded-l px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-radisson-accent" placeholder="Ask about our rooms...">
+            <button onclick="sendMessage()" class="bg-radisson-accent text-white px-4 py-2 rounded-r hover:bg-radisson-blue text-xs font-bold transition">Send</button>
+        </div>
+    </div>
+
+    <!-- DYNAMIC CMS STAFF PANEL (LEFT SLIDE PORTAL) -->
+    <div id="admin-widget" class="fixed bottom-6 left-6 z-50">
+        <button id="admin-toggle" onclick="toggleAdminPanel()" class="bg-radisson-accent text-white p-4 rounded-full shadow-2xl hover:bg-radisson-blue transition-all duration-300 hover:scale-105 flex items-center justify-center">
+            <i class="fa-solid fa-sliders text-xl"></i>
+            <span class="ml-2 text-xs font-bold hidden sm:inline-block pr-1">Staff Editor</span>
+        </button>
+    </div>
+
+    <!-- ADMIN CONTENT WRITER DIALOG DRAWER -->
+    <div id="adminPanel" class="hidden fixed inset-0 z-50 flex items-center justify-start p-4">
+        <!-- Backdrop Blur -->
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-xs" onclick="toggleAdminPanel()"></div>
+        
+        <div class="bg-white w-full max-w-lg relative rounded-xl overflow-hidden z-50 shadow-2xl flex flex-col h-[90vh]">
+            <!-- Header -->
+            <div class="bg-radisson-blue text-white p-6 flex justify-between items-center">
+                <div>
+                    <h3 class="text-sm uppercase tracking-widest text-radisson-accent font-bold">Verta Staff Backoffice</h3>
+                    <h4 class="text-lg font-serif font-bold">Content & Pricing Manager</h4>
+                </div>
+                <button onclick="toggleAdminPanel()" class="text-white hover:text-radisson-accent text-xl">✕</button>
+            </div>
+
+            <!-- Content Tabs inside Panel -->
+            <div class="flex border-b text-[10px] uppercase font-bold tracking-wider text-gray-500 bg-gray-50">
+                <button onclick="toggleAdminTab('rates')" id="adm-tab-rates" class="flex-1 py-3 border-b-2 border-radisson-blue text-radisson-blue text-center">Rooms</button>
+                <button onclick="toggleAdminTab('gallery')" id="adm-tab-gallery" class="flex-1 py-3 border-b-2 border-transparent text-center">Gallery</button>
+                <button onclick="toggleAdminTab('settings')" id="adm-tab-settings" class="flex-1 py-3 border-b-2 border-transparent text-center">General Info</button>
+            </div>
+
+            <!-- Tabs Fields scroll view container -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar text-xs">
+                
+                <!-- ROOM EDIT FIELDS TAB -->
+                <div id="adm-content-rates" class="space-y-6">
+                    <h5 class="text-sm font-bold text-radisson-blue border-b pb-1 mb-3">Accommodation Pricing & Vistas</h5>
+                    <p class="text-gray-500 mb-4">Update standard hotel room base prices, descriptive summaries, and layout graphics directly.</p>
+                    
+                    <div id="admin-rooms-inputs-container" class="space-y-6">
+                        <!-- Generates inputs for Standard, Deluxe and Executive Rooms -->
+                    </div>
+                </div>
+
+                <!-- GALLERY ADD/REMOVE TAB -->
+                <div id="adm-content-gallery" class="hidden space-y-6">
+                    <h5 class="text-sm font-bold text-radisson-blue border-b pb-1 mb-3">Virtual Room Tour & Gallery Images</h5>
+                    
+                    <!-- Form for new Item -->
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-100 mb-6 space-y-3">
+                        <h6 class="font-bold text-radisson-blue text-xs uppercase tracking-wider">Append New Photo Option</h6>
+                        <div>
+                            <label class="text-[10px] text-gray-400 font-bold block mb-1">Image URL Address</label>
+                            <input type="text" id="add-gal-url" placeholder="https://images.unsplash.com/..." class="w-full border rounded px-3 py-1.5 focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[10px] text-gray-400 font-bold block mb-1">Item Title</label>
+                                <input type="text" id="add-gal-title" placeholder="e.g. Deluxe Room Side view" class="w-full border rounded px-3 py-1.5 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-gray-400 font-bold block mb-1">Category Tab</label>
+                                <select id="add-gal-cat" class="w-full border rounded px-3 py-1.5 focus:outline-none">
+                                    <option value="haram-view">Haram View Vistas</option>
+                                    <option value="luxury-suite">Luxury Suites</option>
+                                    <option value="standard-room">Room Interior Details</option>
+                                    <option value="amenities">Premium Amenities</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-gray-400 font-bold block mb-1">Brief Subtitle Desc</label>
+                            <input type="text" id="add-gal-desc" placeholder="Brief visual specification..." class="w-full border rounded px-3 py-1.5 focus:outline-none">
+                        </div>
+                        <button onclick="addGalleryItemAdmin()" class="w-full bg-radisson-accent hover:bg-radisson-blue text-white py-2 rounded text-[10px] font-bold uppercase tracking-wider transition">
+                            <i class="fa-solid fa-plus mr-1"></i> Add Image to Website
+                        </button>
+                    </div>
+
+                    <!-- List of Existing Images -->
+                    <h6 class="font-bold text-radisson-blue text-xs uppercase tracking-wider border-b pb-1">Edit / Delete Existing Photos</h6>
+                    <div id="admin-gallery-list-container" class="space-y-4">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- GENERAL SETTINGS EDIT TAB -->
+                <div id="adm-content-settings" class="hidden space-y-6">
+                    <h5 class="text-sm font-bold text-radisson-blue border-b pb-1 mb-3">General Settings & Proximity Details</h5>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[10px] text-gray-400 font-bold uppercase block mb-1">Hotel Brand Name</label>
+                            <input type="text" id="cfg-logo" class="w-full border rounded px-3 py-2 text-xs focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[10px] text-gray-400 font-bold uppercase block mb-1">Distance to Haram (km)</label>
+                                <input type="text" id="cfg-distance" class="w-full border rounded px-3 py-2 text-xs focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-gray-400 font-bold uppercase block mb-1">Shuttle Duration (mins)</label>
+                                <input type="text" id="cfg-shuttle" class="w-full border rounded px-3 py-2 text-xs focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[10px] text-gray-400 font-bold uppercase block mb-1">Contact Phone</label>
+                                <input type="text" id="cfg-phone" class="w-full border rounded px-3 py-2 text-xs focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-gray-400 font-bold uppercase block mb-1">Contact Email</label>
+                                <input type="text" id="cfg-email" class="w-full border rounded px-3 py-2 text-xs focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-gray-400 font-bold uppercase block mb-1">Main Facade Cover Photo (URL or Filepath)</label>
+                            <input type="text" id="cfg-facade" class="w-full border rounded px-3 py-2 text-xs focus:outline-none" placeholder="Verta .jpg">
+                            <span class="text-[10px] text-gray-400 italic block mt-1">Leave as "Verta .jpg" to use the uploaded front facade photograph!</span>
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-gray-400 font-bold uppercase block mb-1">Hero Background Banner Image URL</label>
+                            <input type="text" id="cfg-hero-url" class="w-full border rounded px-3 py-2 text-xs focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Panel Actions Footer -->
+            <div class="p-6 border-t bg-gray-50 flex gap-3 text-xs">
+                <button onclick="saveAndReloadCMS()" class="flex-1 bg-radisson-blue hover:bg-radisson-accent text-white py-3 rounded font-bold uppercase tracking-wider transition shadow-md">
+                    <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Save Changes
+                </button>
+                <button onclick="resetCMSDefaults()" class="bg-gray-200 hover:bg-red-50 text-red-600 px-4 py-3 rounded font-bold uppercase tracking-wider transition">
+                    <i class="fa-solid fa-trash-can"></i> Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN INTERACTIVE SCRIPTS -->
+    <script>
+        // Default Config Dataset
+        const defaultHotelConfig = {
+            logoName: "VERTA",
+            distanceToHaram: "3.2 km",
+            shuttleTime: "5 mins",
+            contactPhone: "+966 12 550 XXXX",
+            contactEmail: "reservations@vertahotels.com",
+            facadeImg: "Verta .jpg",
+            heroImg: "https://images.unsplash.com/photo-1591604129939-f1edd4d9f7fa?auto=format&fit=crop&w=1920&q=80"
+        };
+
+        const defaultRoomData = {
+            "Standard Superior": {
+                desc: "The Standard Superior Room provides a serene environment designed beautifully to support concentration and relaxation for pilgrims. Featuring premium double twin-beds or elegant single kings, rapid high-speed internet, premium Arabic linens, multi-channel satellite options, and standard city views in Makkah.",
+                baseRate: 220,
+                sqm: 35,
+                image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80",
+                amenities: ["Complimentary Breakfast", "High-speed Wi-Fi", "Separate Bathrobes", "Premium Tea Station", "24/7 Haram Shuttle Pass"],
+                tags: "standard"
+            },
+            "Deluxe Haram View": {
+                desc: "Our Deluxe Haram View Suite allows guests to remain spiritually connected to the Holy Mosque with spectacular, direct or partial vistas of Al-Masjid an-Haram's glowing skyline. Each suite is configured with advanced sound feeds connecting directly to prayer broadcasts, premium linens, luxury dining desks, and coffee makers.",
+                baseRate: 350,
+                sqm: 55,
+                image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
+                amenities: ["Panoramic Haram View", "Live Sanctuary Audio", "Nespresso Espresso Machine", "Complimentary Breakfast", "VIP Airport Chauffeur Pass", "Late Checkout Priority"],
+                tags: "suite haram"
+            },
+            "Executive Family": {
+                desc: "An expansive, ultra-comfortable residence engineered for larger spiritual family units. Equipped with luxurious master suites, isolated dining lounges, distinct living areas, spacious contemporary bathrooms, and custom crib / cot amenities on demand.",
+                baseRate: 480,
+                sqm: 80,
+                image: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80",
+                amenities: ["Spacious Double Lounge", "Two In-Suite Bathrooms", "Full Kitchenette Setup", "Priority Childcare / Cots", "Double Breakfast Buffet", "Unlimited Shuttles"],
+                tags: "suite"
+            }
+        };
+
+        const defaultGalleryData = [
+            { id: 1, cat: "haram-view", url: "https://images.unsplash.com/photo-1591604129939-f1edd4d9f7fa?auto=format&fit=crop&w=800&q=80", title: "Haram View Panorama", desc: "Live spiritual vistas from high floors." },
+            { id: 2, cat: "haram-view", url: "https://images.unsplash.com/photo-1565552645632-d7c5f7ebe166?auto=format&fit=crop&w=800&q=80", title: "Spiritual Corridor", desc: "Direct path views to the sanctuary." },
+            { id: 3, cat: "luxury-suite", url: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80", title: "Elite Master Suite", desc: "Luxurious custom bed configurations." },
+            { id: 4, cat: "luxury-suite", url: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80", title: "Executive Suite Lounge", desc: "Peaceful space for family briefings." },
+            { id: 5, cat: "standard-room", url: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80", title: "Superior Twin Guestroom", desc: "Cozy, modern design with double bedding." },
+            { id: 6, cat: "standard-room", url: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80", title: "Comfort Bed Details", desc: "Soft, anti-allergic luxury linens." },
+            { id: 7, cat: "amenities", url: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80", title: "Prestige Ensuite Bathroom", desc: "Deep marble counters and local soaps." },
+            { id: 8, cat: "amenities", url: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80", title: "Arabic Welcome Refreshments", desc: "Hot traditional coffee and premier dates." }
+        ];
+
+        // Active State containers populated from Local Storage or Defaults
+        let hotelConfig = {};
+        let roomData = {};
+        let galleryData = [];
+
+        // Current Currency Config State
+        let activeCurrencyCode = "SAR";
+        let activeCurrencySymbol = "SR";
+        let currencyConversionRatio = 1.0; // Base: SAR
+
+        // Gemini AI API Key (Can be dropped here to test real live answers)
+        const API_KEY = ""; 
+
+        // Initial setup on Window Load
+        window.onload = function() {
+            setInitialDates();
+            loadHotelState();
+        };
+
+        // Load configurations from browser memory
+        function loadHotelState() {
+            try {
+                // Configs
+                const savedConfig = localStorage.getItem('verta_hotel_config');
+                hotelConfig = savedConfig ? JSON.parse(savedConfig) : { ...defaultHotelConfig };
+                
+                // Rooms
+                const savedRooms = localStorage.getItem('verta_room_data');
+                roomData = savedRooms ? JSON.parse(savedRooms) : { ...defaultRoomData };
+
+                // Gallery
+                const savedGallery = localStorage.getItem('verta_gallery_data');
+                galleryData = savedGallery ? JSON.parse(savedGallery) : [ ...defaultGalleryData ];
+            } catch (e) {
+                console.error("Local storage error, using defaults.", e);
+                hotelConfig = { ...defaultHotelConfig };
+                roomData = { ...defaultRoomData };
+                galleryData = [ ...defaultGalleryData ];
+            }
+
+            applyStateToUI();
+            populateAdminPanelFields();
+        }
+
+        // Render dynamic items into the UI
+        function applyStateToUI() {
+            // Logo Texts
+            const logoMainElems = document.querySelectorAll('.dynamic-logo-main');
+            logoMainElems.forEach(el => el.innerText = hotelConfig.logoName);
+
+            const logoNameElems = document.querySelectorAll('.dynamic-logo-name');
+            logoNameElems.forEach(el => el.innerText = `${hotelConfig.logoName} Hotel`);
+
+            // Proximity Details
+            const distElems = document.querySelectorAll('.dynamic-distance-label');
+            distElems.forEach(el => el.innerText = hotelConfig.distanceToHaram);
+
+            // Contact Label Changes
+            const phoneElems = document.querySelectorAll('.dynamic-phone-label');
+            phoneElems.forEach(el => el.innerText = hotelConfig.contactPhone);
+
+            const emailElems = document.querySelectorAll('.dynamic-email-label');
+            emailElems.forEach(el => el.innerText = hotelConfig.contactEmail);
+
+            // Hotel Facade and Hero Backdrops
+            document.getElementById('dynamic-facade-img').src = hotelConfig.facadeImg;
+            document.getElementById('dynamic-hero-bg').style.backgroundImage = `url('${hotelConfig.heroImg}')`;
+
+            // Build Rooms grid
+            const roomsGrid = document.getElementById('rooms-grid');
+            roomsGrid.innerHTML = "";
+            Object.keys(roomData).forEach(key => {
+                const room = roomData[key];
+                const convertedRate = (room.baseRate * currencyConversionRatio).toFixed(0);
+                roomsGrid.innerHTML += `
+                    <div class="room-card group bg-white border border-gray-100 p-4 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300" data-room-type="${room.tags}">
+                        <div class="overflow-hidden mb-6 h-64 bg-gray-200 rounded-lg relative">
+                            <img src="${room.image}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" alt="${key}" onerror="this.src='https://placehold.co/800x450/0f2c59/ffffff?text=${encodeURIComponent(key)}'">
+                            <div class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-md px-3 py-1 rounded shadow text-[10px] font-bold text-radisson-blue uppercase">
+                                ${room.tags.includes('suite') ? 'Suite Tier' : 'Standard Tier'}
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="text-lg font-bold text-radisson-blue group-hover:text-radisson-accent transition">${key}</h4>
+                            <span class="text-xs bg-gray-100 px-2 py-1 rounded font-semibold text-gray-600">${room.sqm} sqm</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-6 leading-relaxed">${room.desc.substring(0, 110)}...</p>
+                        
+                        <div class="border-t border-gray-100 pt-4 flex justify-between items-center">
+                            <div>
+                                <span class="text-[10px] uppercase text-gray-400 font-bold tracking-widest">From</span>
+                                <p class="text-sm font-bold text-radisson-blue">
+                                    <span class="text-radisson-accent" data-currency-symbol="${activeCurrencySymbol}">${activeCurrencySymbol}</span> 
+                                    <span data-rate="${room.baseRate}">${convertedRate}</span><span class="text-xs font-normal text-gray-400">/Night</span>
+                                </p>
+                            </div>
+                            <button onclick="openRoomModal('${key}')" class="text-radisson-blue font-bold uppercase text-[11px] tracking-wider border-b-2 border-radisson-accent pb-0.5 hover:text-radisson-accent transition">
+                                View Room Tour
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Build Gallery items
+            const galleryGrid = document.getElementById('gallery-grid');
+            galleryGrid.innerHTML = "";
+            galleryData.forEach(item => {
+                const isHidden = item.cat !== 'haram-view' ? 'hidden' : '';
+                galleryGrid.innerHTML += `
+                    <div class="gallery-item overflow-hidden rounded-xl bg-white shadow-sm hover:shadow-xl transition-all duration-300 relative group cursor-pointer ${isHidden}" data-gallery-cat="${item.cat}" onclick="openLightbox('${item.url}', '${item.title}', '${item.desc}')">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="${item.url}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x300/0f2c59/ffffff?text=Gallery+Image'">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                                <span class="bg-white/90 text-radisson-blue text-xs font-bold px-4 py-2 rounded shadow uppercase tracking-wider"><i class="fa-solid fa-expand mr-1 text-radisson-accent"></i> Expand Vista</span>
+                            </div>
+                        </div>
+                        <div class="p-4 border-t border-gray-100">
+                            <h4 class="text-xs font-bold text-radisson-blue uppercase tracking-wider">${item.title}</h4>
+                            <p class="text-[11px] text-gray-500 mt-1">${item.desc}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Setting dynamic default checkin/checkout dates
+        function setInitialDates() {
+            const today = new Date();
+            const tomorrow = new Date();
+            tomorrow.setDate(today.getDate() + 1);
+
+            document.getElementById('checkin-date').value = today.toISOString().split('T')[0];
+            document.getElementById('checkout-date').value = tomorrow.toISOString().split('T')[0];
+        }
+
+        // Interactive Category Filter logic
+        function filterRooms(category) {
+            const cards = document.getElementsByClassName('room-card');
+            
+            // Handle active button class shifts
+            const filterBtns = ["all", "standard", "suite", "haram"];
+            filterBtns.forEach(btn => {
+                const element = document.getElementById(`filter-${btn}`);
+                if(btn === category) {
+                    element.classList.remove('bg-white', 'text-gray-700', 'border');
+                    element.classList.add('bg-radisson-blue', 'text-white', 'shadow-md');
+                } else {
+                    element.classList.remove('bg-radisson-blue', 'text-white', 'shadow-md');
+                    element.classList.add('bg-white', 'text-gray-700', 'border');
+                }
+            });
+
+            // Handle card visibility transitions
+            for (let card of cards) {
+                const types = card.getAttribute('data-room-type');
+                if (category === 'all' || types.includes(category)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            }
+        }
+
+        // Filter Virtual Tour Gallery Categories
+        function filterGallery(category) {
+            const items = document.getElementsByClassName('gallery-item');
+            
+            // Update Tab states
+            const filterTabs = ['haram-view', 'luxury-suite', 'standard-room', 'amenities'];
+            filterTabs.forEach(cat => {
+                const btn = document.getElementById(`gal-btn-${cat}`);
+                if (cat === category) {
+                    btn.classList.add('bg-radisson-blue', 'text-white', 'shadow');
+                    btn.classList.remove('bg-white', 'text-gray-700', 'border');
+                } else {
+                    btn.classList.remove('bg-radisson-blue', 'text-white', 'shadow');
+                    btn.classList.add('bg-white', 'text-gray-700', 'border');
+                }
+            });
+
+            // Toggle element visibility with clean flow
+            for (let item of items) {
+                const cat = item.getAttribute('data-gallery-cat');
+                if (cat === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            }
+        }
+
+        // Lightbox controls
+        function openLightbox(imgUrl, title, description) {
+            document.getElementById('lightboxImg').src = imgUrl;
+            document.getElementById('lightboxTitle').innerText = title;
+            document.getElementById('lightboxDesc').innerText = description;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+        }
+
+        // Handle Currency Switch updates
+        function changeCurrency(code, symbol) {
+            activeCurrencyCode = code;
+            activeCurrencySymbol = symbol;
+            
+            if(code === 'SAR') {
+                currencyConversionRatio = 1.0;
+            } else if (code === 'USD') {
+                currencyConversionRatio = 0.27; // Mock Exchange Rate
+            } else if (code === 'EUR') {
+                currencyConversionRatio = 0.25; // Mock Exchange Rate
+            }
+
+            // Update Text Displays
+            document.getElementById('active-currency').innerText = `${code} (${symbol})`;
+            document.getElementById('active-currency-mobile').innerText = code;
+
+            // Loop through DOM elements that require rate translation
+            const priceElements = document.querySelectorAll('[data-rate]');
+            priceElements.forEach(elem => {
+                const baseValue = parseFloat(elem.getAttribute('data-rate'));
+                const convertedValue = (baseValue * currencyConversionRatio).toFixed(0);
+                elem.innerText = convertedValue;
+            });
+
+            // Update symbols
+            const symbolElements = document.querySelectorAll('[data-currency-symbol]');
+            symbolElements.forEach(elem => {
+                elem.innerText = symbol;
+            });
+
+            // Update active dynamic modal rates
+            const modalOpenCheck = document.getElementById('roomModal').classList.contains('hidden') === false;
+            if(modalOpenCheck) {
+                const activeRoomTitle = document.getElementById('modalTitle').innerText;
+                const normalizedRoomTitle = Object.keys(roomData).find(key => activeRoomTitle.includes(key));
+                if (normalizedRoomTitle) {
+                    const baseRate = roomData[normalizedRoomTitle].baseRate;
+                    document.getElementById('modal-base-rate').innerText = (baseRate * currencyConversionRatio).toFixed(0);
+                }
+            }
+        }
+
+        // Toggle Experience Tabs
+        function toggleExperienceTab(tabId) {
+            const tabs = ['dining', 'shuttle', 'prayer'];
+            tabs.forEach(tab => {
+                const contentBlock = document.getElementById(`exp-tab-${tab}`);
+                const btn = document.getElementById(`btn-exp-${tab}`);
+                
+                if(tab === tabId) {
+                    contentBlock.classList.remove('hidden');
+                    btn.classList.add('border-radisson-blue', 'text-radisson-blue');
+                    btn.classList.remove('border-transparent', 'text-gray-500');
+                } else {
+                    contentBlock.classList.add('hidden');
+                    btn.classList.remove('border-radisson-blue', 'text-radisson-blue');
+                    btn.classList.add('border-transparent', 'text-gray-500');
+                }
+            });
+        }
+
+        // Dynamic Booking Search Scroll and Auto-Selection
+        function executeBookingSearch() {
+            const checkin = document.getElementById('checkin-date').value;
+            const checkout = document.getElementById('checkout-date').value;
+            const rateType = document.getElementById('booking-rate-type').value;
+
+            if(!checkin || !checkout) {
+                alertUser("Please fill out correct arrival and departure dates to search.");
+                return;
+            }
+
+            // Auto-scroll down smoothly to standard rooms
+            document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' });
+
+            // Apply specific filters to cards matching rate types if necessary
+            if (rateType === 'rewards') {
+                filterRooms('suite');
+                alertUser("Verta Elite loyalty discounts calculated. Explore available luxury suites with up to 10% instant discounts!");
+            }
+        }
+
+        // Custom Notification box instead of native standard alerts
+        function alertUser(message) {
+            const container = document.createElement('div');
+            container.className = "fixed top-6 right-6 z-50 bg-radisson-blue text-white py-3.5 px-6 rounded-lg shadow-2xl border border-radisson-accent text-xs font-semibold flex items-center space-x-2";
+            container.innerHTML = `<i class="fa-solid fa-bell text-radisson-accent"></i><span>${message}</span>`;
+            document.body.appendChild(container);
+            setTimeout(() => {
+                container.remove();
+            }, 5000);
+        }
+
+        // Scroll to Specific Room via deals click
+        function scrollToBooking(roomName) {
+            document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                openRoomModal(roomName);
+            }, 600);
+        }
+
+        // Booking Special Rate selection triggers extra fields
+        function toggleSpecialRateInput() {
+            const rateType = document.getElementById('booking-rate-type').value;
+            const codeBox = document.getElementById('special-code-box');
+            if (rateType === 'promo' || rateType === 'corporate') {
+                codeBox.classList.remove('hidden');
+            } else {
+                codeBox.classList.add('hidden');
+            }
+        }
+
+        // Open Room details Modal & Dynamic Content Fill with actual image paths
+        function openRoomModal(roomKeyShort) {
+            const fullKey = Object.keys(roomData).find(k => k.includes(roomKeyShort));
+            if(!fullKey) return;
+
+            const room = roomData[fullKey];
+            
+            // Set Titles and details
+            document.getElementById('modalTitle').innerText = `${fullKey} Suite Interior`;
+            document.getElementById('modalDesc').innerText = room.desc;
+            
+            // Convert Price
+            const convertedRate = (room.baseRate * currencyConversionRatio).toFixed(0);
+            document.getElementById('modal-base-rate').innerText = convertedRate;
+
+            // Load high-resolution descriptive image dynamically
+            document.getElementById('modalImg').src = room.image;
+
+            // Clear and build Amenities Grid
+            const amenitiesContainer = document.getElementById('modal-amenities-container');
+            amenitiesContainer.innerHTML = "";
+            room.amenities.forEach(item => {
+                const block = document.createElement('div');
+                block.className = "flex items-center space-x-2";
+                block.innerHTML = `<i class="fa-solid fa-check text-radisson-accent"></i><span>${item}</span>`;
+                amenitiesContainer.appendChild(block);
+            });
+
+            // Show Modal
+            document.getElementById('roomModal').classList.remove('hidden');
+        }
+
+        function closeRoomModal() {
+            document.getElementById('roomModal').classList.add('hidden');
+        }
+
+        // Simulated Quick Checkout execution
+        function triggerQuickCheckout() {
+            const rawTitle = document.getElementById('modalTitle').innerText;
+            const key = Object.keys(roomData).find(k => rawTitle.includes(k));
+            if(!key) return;
+
+            const room = roomData[key];
+            closeRoomModal();
+
+            // Set checkout attributes
+            document.getElementById('checkout-room-name').innerText = key;
+            const rateTypeSelected = document.getElementById('booking-rate-type').value;
+            let finalPrice = room.baseRate;
+            let planName = "Standard Best Online Rate";
+
+            // If user has loyalty credentials registered or selected Verta rewards
+            const isEliteUser = document.getElementById('loyalty-form-container').classList.contains('hidden');
+            if(rateTypeSelected === 'rewards' || isEliteUser) {
+                finalPrice = Math.round(room.baseRate * 0.9);
+                planName = "Verta Elite Loyalty Rate (10% Discount Applied)";
+            }
+
+            const convertedPrice = (finalPrice * currencyConversionRatio).toFixed(0);
+            document.getElementById('checkout-total-price').innerText = convertedPrice;
+            document.getElementById('checkout-rate-plan').innerText = planName;
+
+            // Reset selected payment method state to Cash by default
+            selectPaymentMethod('cash');
+
+            // Present checkout Modal
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        // Dynamic Payment Method State Selection
+        let selectedPayMethod = 'cash';
+        function selectPaymentMethod(method) {
+            selectedPayMethod = method;
+            
+            const methods = ['cash', 'card', 'tamara', 'tabby'];
+            methods.forEach(m => {
+                const btn = document.getElementById(`pay-btn-${m}`);
+                const infoBlock = document.getElementById(`pay-info-${m}`);
+                
+                if (m === method) {
+                    btn.className = `pay-method-btn border-2 p-2 rounded flex flex-col items-center justify-center text-center transition-all bg-radisson-accent/5 `;
+                    if (m === 'cash') {
+                        btn.classList.add('border-radisson-accent');
+                    } else if (m === 'card') {
+                        btn.classList.add('border-radisson-blue');
+                    } else if (m === 'tamara') {
+                        btn.classList.add('border-[#FF6347]');
+                    } else if (m === 'tabby') {
+                        btn.classList.add('border-[#00E5A3]');
+                    }
+                    infoBlock.classList.remove('hidden');
+                } else {
+                    btn.className = "pay-method-btn border border-gray-200 p-2 rounded flex flex-col items-center justify-center text-center transition-all hover:bg-gray-50";
+                    infoBlock.classList.add('hidden');
+                }
+            });
+        }
+
+        // Final Confirm Submission simulation
+        function confirmSimulatedBooking() {
+            const fullName = document.getElementById('checkout-fullname').value;
+            const email = document.getElementById('checkout-email').value;
+
+            if(!fullName || !email) {
+                alertUser("Please fill out full contact credentials to secure room reservation.");
+                return;
+            }
+
+            // Generate mock reference
+            const referenceId = "VERTA-" + Math.floor(Math.random() * 89999 + 10000);
+            document.getElementById('checkout-ref-code').innerText = referenceId;
+            document.getElementById('summary-fullname').innerText = fullName;
+            document.getElementById('summary-room').innerText = document.getElementById('checkout-room-name').innerText;
+
+            // Set final receipt display string
+            let payDisplay = "Cash on Arrival";
+            if (selectedPayMethod === 'card') payDisplay = "Credit / Debit Card";
+            else if (selectedPayMethod === 'tamara') payDisplay = "Tamara (Split in 4)";
+            else if (selectedPayMethod === 'tabby') payDisplay = "Tabby installment split";
+            document.getElementById('summary-payment').innerText = payDisplay;
+
+            closeCheckoutModal();
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+
+        // Simulated tabs handling in booking engine
+        function setBookingTab(type) {
+            const tabs = ['standard', 'rewards', 'groups'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === type) {
+                    btn.classList.add('text-radisson-blue', 'border-b-2', 'border-radisson-blue');
+                    btn.classList.remove('text-gray-500');
+                } else {
+                    btn.classList.remove('text-radisson-blue', 'border-b-2', 'border-radisson-blue');
+                    btn.classList.add('text-gray-500');
+                }
+            });
+
+            if (type === 'rewards') {
+                document.getElementById('booking-rate-type').value = 'rewards';
+                alertUser("Rewards points booking rate is now active.");
+            } else if (type === 'groups') {
+                alertUser("Group reservations selected (10+ rooms required). Submit search to contact our Makkah desk.");
+            } else {
+                document.getElementById('booking-rate-type').value = 'best';
+            }
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+
+        // Register Loyalty membership instantly on clientside
+        function registerLoyaltyUser() {
+            const fname = document.getElementById('loyalty-fname').value;
+            const lname = document.getElementById('loyalty-lname').value;
+            const email = document.getElementById('loyalty-email').value;
+
+            if(!fname || !lname || !email) {
+                alertUser("Please provide all registration fields.");
+                return;
+            }
+
+            // Create customized dynamic card
+            document.getElementById('loyalty-card-name').innerText = `${fname} ${lname}`;
+            document.getElementById('loyalty-card-id').innerText = `VE-${Math.floor(Math.random() * 8999 + 1000)}-MAK`;
+
+            document.getElementById('loyalty-form-container').classList.add('hidden');
+            document.getElementById('loyalty-success-container').classList.remove('hidden');
+            
+            // Highlight Booking Benefits trigger
+            alertUser("Elite Membership Activated! You will now automatically receive 10% off your direct room bookings.");
+        }
+
+        function openLoyaltyModal() {
+            document.getElementById('loyalty').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Simulated Newsletter Success
+        function subscribeNewsletter() {
+            document.getElementById('newsletter-response').classList.remove('hidden');
+        }
+
+        // Toggle Mobile Menu drawer
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Smart Concierge Chat Controls
+        function toggleChat() {
+            document.getElementById('chat-window').classList.toggle('hidden');
+        }
+
+        document.getElementById('chat-toggle').addEventListener('click', toggleChat);
+
+        // Pre-loaded Chat Prompt elements
+        function sendQuickPrompt(promptText) {
+            document.getElementById('chat-input').value = promptText;
+            sendMessage();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const history = document.getElementById('chat-history');
+            const userMsg = input.value.trim();
+            if (!userMsg) return;
+
+            // Render User Prompt inside Box
+            history.innerHTML += `
+                <div class="flex items-start justify-end space-x-2">
+                    <div class="bg-radisson-blue text-white p-3 rounded-lg max-w-[80%] leading-relaxed shadow-sm">
+                        ${userMsg}
+                    </div>
+                    <div class="w-6 h-6 rounded-full bg-radisson-blue text-white flex items-center justify-center text-[10px] font-bold">You</div>
+                </div>
+            `;
+            input.value = '';
+            history.scrollTop = history.scrollHeight;
+
+            const systemPrompt = `
+                You are the professional Digital Hospitality Concierge at the premium Verta Hotel Makkah, Saudi Arabia. 
+                Our properties are situated in the strategic Al Aziziyah district, exactly 3.2 kilometers from Masjid al-Haram.
+                We provide round-the-clock (24/7) free luxury air-conditioned transport coaches to transport pilgrims smoothly to Al-Masjid an-Haram terminals.
+                We feature Standard Rooms (starting from SR 220), Deluxe Suites with Haram View (starting from SR 350), and Executive Family Suites (starting from SR 480).
+                Answer questions politely with high-end luxury hotel standards, providing detailed instructions.
+            `;
+
+            if (API_KEY === "") {
+                // Return immediate mock responses instantly if no API Key is verified
+                setTimeout(() => {
+                    let simulatedResponse = "Our professional concierge represents Verta Hotel Makkah. Regarding your inquiry, our luxury hotel provides continuous private 24/7 coaches running to the Holy Haram. Is there any particular room type you'd like us to confirm for you?";
+                    if(userMsg.toLowerCase().includes('haram') || userMsg.toLowerCase().includes('distance')) {
+                        simulatedResponse = `Verta Hotel is conveniently situated ${hotelConfig.distanceToHaram} from Masjid al-Haram. Our direct, private, luxury shuttle system takes only ${hotelConfig.shuttleTime} and leaves every 15 minutes, scheduled to coordinate with all five daily prayer calls.`;
+                    } else if (userMsg.toLowerCase().includes('rate') || userMsg.toLowerCase().includes('price') || userMsg.toLowerCase().includes('cost')) {
+                        simulatedResponse = `Our direct rates are: Standard Rooms from SR ${roomData['Standard Superior'].baseRate}, Deluxe Suites from SR ${roomData['Deluxe Haram View'].baseRate}, and Executive Suites from SR ${roomData['Executive Family'].baseRate}. Booking direct unlocks 10% loyalty discounts!`;
+                    }
+                    history.innerHTML += `
+                        <div class="flex items-start space-x-2">
+                            <div class="w-6 h-6 rounded-full bg-radisson-accent/20 text-radisson-accent flex items-center justify-center text-[10px] font-bold">V</div>
+                            <div class="bg-white border border-gray-100 p-3 rounded-lg text-gray-700 max-w-[80%] leading-relaxed shadow-sm">
+                                ${simulatedResponse}
+                            </div>
+                        </div>
+                    `;
+                    history.scrollTop = history.scrollHeight;
+                }, 800);
+                return;
+            }
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${API_KEY}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: userMsg }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+
+                const data = await response.json();
+                const aiResponse = data.candidates[0].content.parts[0].text;
+                history.innerHTML += `
+                    <div class="flex items-start space-x-2">
+                        <div class="w-6 h-6 rounded-full bg-radisson-accent/20 text-radisson-accent flex items-center justify-center text-[10px] font-bold">V</div>
+                        <div class="bg-white border border-gray-100 p-3 rounded-lg text-gray-700 max-w-[80%] leading-relaxed shadow-sm">
+                            ${aiResponse}
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                history.innerHTML += `<div class="text-xs text-red-500">Error connecting to concierge assistant. Let us serve you directly!</div>`;
+            }
+            history.scrollTop = history.scrollHeight;
+        }
+
+        // STAFF PORTAL & DYNAMIC WEB-BUILDER LOGIC
+        function toggleAdminPanel() {
+            document.getElementById('adminPanel').classList.toggle('hidden');
+        }
+
+        function toggleAdminTab(tab) {
+            const tabs = ['rates', 'gallery', 'settings'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`adm-tab-${t}`);
+                const panel = document.getElementById(`adm-content-${t}`);
+                if (t === tab) {
+                    btn.classList.add('border-radisson-blue', 'text-radisson-blue');
+                    btn.classList.remove('border-transparent');
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('border-radisson-blue', 'text-radisson-blue');
+                    btn.classList.add('border-transparent');
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        // Prepopulate CMS forms with current active parameters
+        function populateAdminPanelFields() {
+            // General settings inputs
+            document.getElementById('cfg-logo').value = hotelConfig.logoName;
+            document.getElementById('cfg-distance').value = hotelConfig.distanceToHaram;
+            document.getElementById('cfg-shuttle').value = hotelConfig.shuttleTime;
+            document.getElementById('cfg-phone').value = hotelConfig.contactPhone;
+            document.getElementById('cfg-email').value = hotelConfig.contactEmail;
+            document.getElementById('cfg-facade').value = hotelConfig.facadeImg;
+            document.getElementById('cfg-hero-url').value = hotelConfig.heroImg;
+
+            // Generate inputs for each Room item
+            const rContainer = document.getElementById('admin-rooms-inputs-container');
+            rContainer.innerHTML = "";
+            Object.keys(roomData).forEach((key, idx) => {
+                const r = roomData[key];
+                rContainer.innerHTML += `
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-100 space-y-3">
+                        <h6 class="font-bold text-radisson-blue border-b pb-1 text-xs uppercase">${key} Specs</h6>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[10px] text-gray-400 font-bold block mb-1">Price Per Night (SR)</label>
+                                <input type="number" id="room-price-${idx}" data-key="${key}" value="${r.baseRate}" class="w-full border rounded px-3 py-1.5 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-gray-400 font-bold block mb-1">Room Area (sqm)</label>
+                                <input type="number" id="room-sqm-${idx}" value="${r.sqm}" class="w-full border rounded px-3 py-1.5 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-gray-400 font-bold block mb-1">Cover Image Link URL</label>
+                            <input type="text" id="room-img-${idx}" value="${r.image}" class="w-full border rounded px-3 py-1.5 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-gray-400 font-bold block mb-1">Details Summary</label>
+                            <textarea id="room-desc-${idx}" rows="2" class="w-full border rounded px-3 py-1.5 focus:outline-none custom-scrollbar">${r.desc}</textarea>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Generate current editable photo galleries list
+            const gList = document.getElementById('admin-gallery-list-container');
+            gList.innerHTML = "";
+            galleryData.forEach((item, idx) => {
+                gList.innerHTML += `
+                    <div class="flex items-start space-x-3 bg-gray-50 border p-3 rounded-lg relative">
+                        <img src="${item.url}" class="w-12 h-12 rounded object-cover" onerror="this.src='https://placehold.co/100'">
+                        <div class="flex-1 min-w-0 space-y-2">
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="text" id="gal-edit-title-${idx}" value="${item.title}" class="border rounded px-2 py-1 text-[11px] focus:outline-none font-semibold text-radisson-blue" placeholder="Image Title">
+                                <select id="gal-edit-cat-${idx}" class="border rounded px-2 py-1 text-[11px] focus:outline-none">
+                                    <option value="haram-view" ${item.cat === 'haram-view' ? 'selected' : ''}>Haram View</option>
+                                    <option value="luxury-suite" ${item.cat === 'luxury-suite' ? 'selected' : ''}>Luxury Suite</option>
+                                    <option value="standard-room" ${item.cat === 'standard-room' ? 'selected' : ''}>Standard Room</option>
+                                    <option value="amenities" ${item.cat === 'amenities' ? 'selected' : ''}>Amenities</option>
+                                </select>
+                            </div>
+                            <input type="text" id="gal-edit-url-${idx}" value="${item.url}" class="w-full border rounded px-2 py-1 text-[10px] focus:outline-none" placeholder="Image URL">
+                        </div>
+                        <button onclick="removeGalleryItemAdmin(${idx})" class="text-red-500 hover:text-red-700 p-1 text-sm absolute top-1 right-2">
+                            <i class="fa-solid fa-circle-minus"></i>
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        // Save CMS state changes to storage
+        function saveAndReloadCMS() {
+            // General Settings Save
+            hotelConfig.logoName = document.getElementById('cfg-logo').value.trim();
+            hotelConfig.distanceToHaram = document.getElementById('cfg-distance').value.trim();
+            hotelConfig.shuttleTime = document.getElementById('cfg-shuttle').value.trim();
+            hotelConfig.contactPhone = document.getElementById('cfg-phone').value.trim();
+            hotelConfig.contactEmail = document.getElementById('cfg-email').value.trim();
+            hotelConfig.facadeImg = document.getElementById('cfg-facade').value.trim();
+            hotelConfig.heroImg = document.getElementById('cfg-hero-url').value.trim();
+
+            // Rooms pricing and details Save
+            Object.keys(roomData).forEach((key, idx) => {
+                const roomObj = roomData[key];
+                roomObj.baseRate = parseFloat(document.getElementById(`room-price-${idx}`).value) || roomObj.baseRate;
+                roomObj.sqm = parseInt(document.getElementById(`room-sqm-${idx}`).value) || roomObj.sqm;
+                roomObj.image = document.getElementById(`room-img-${idx}`).value.trim() || roomObj.image;
+                roomObj.desc = document.getElementById(`room-desc-${idx}`).value.trim() || roomObj.desc;
+            });
+
+            // Gallery Changes Save
+            galleryData.forEach((item, idx) => {
+                item.title = document.getElementById(`gal-edit-title-${idx}`).value.trim() || item.title;
+                item.cat = document.getElementById(`gal-edit-cat-${idx}`).value;
+                item.url = document.getElementById(`gal-edit-url-${idx}`).value.trim() || item.url;
+            });
+
+            // Write back to browser database
+            localStorage.setItem('verta_hotel_config', JSON.stringify(hotelConfig));
+            localStorage.setItem('verta_room_data', JSON.stringify(roomData));
+            localStorage.setItem('verta_gallery_data', JSON.stringify(galleryData));
+
+            // Feedback and Dynamic Reload
+            alertUser("Website content saved. Re-rendering layouts...");
+            setTimeout(() => {
+                location.reload();
+            }, 800);
+        }
+
+        // Append item to Visual gallery list via UI Panel
+        function addGalleryItemAdmin() {
+            const url = document.getElementById('add-gal-url').value.trim();
+            const title = document.getElementById('add-gal-title').value.trim();
+            const cat = document.getElementById('add-gal-cat').value;
+            const desc = document.getElementById('add-gal-desc').value.trim();
+
+            if (!url || !title) {
+                alertUser("Please specify both Image URL and descriptive Title to append new photo.");
+                return;
+            }
+
+            const newItem = {
+                id: Date.now(),
+                cat: cat,
+                url: url,
+                title: title,
+                desc: desc || "Virtual interior photograph."
+            };
+
+            galleryData.push(newItem);
+            
+            // Clear inputs
+            document.getElementById('add-gal-url').value = "";
+            document.getElementById('add-gal-title').value = "";
+            document.getElementById('add-gal-desc').value = "";
+
+            // Redraw CMS item lists
+            populateAdminPanelFields();
+            alertUser("Image added to list. Press 'Save Changes' to update standard pages!");
+        }
+
+        // Delete Image from lists
+        function removeGalleryItemAdmin(index) {
+            galleryData.splice(index, 1);
+            populateAdminPanelFields();
+            alertUser("Photo option removed. Press 'Save Changes' to update website!");
+        }
+
+        // Wipe local storage data and reset standard templates
+        function resetCMSDefaults() {
+            if (confirm("Are you sure you want to reset all rates, customized pictures, and configuration settings back to original standards?")) {
+                localStorage.removeItem('verta_hotel_config');
+                localStorage.removeItem('verta_room_data');
+                localStorage.removeItem('verta_gallery_data');
+                alertUser("Content database wiped. Resetting homepage templates...");
+                setTimeout(() => {
+                    location.reload();
+                }, 800);
+            }
+        }
+    </script>
+</body>
+</html>
